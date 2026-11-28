@@ -1,16 +1,10 @@
-from typing import Dict, Tuple
-from src.game import VetoState, bo3_win_probability
-from src.agents import greedy_move, minimax
+import time
+from src.game import VetoState, evaluate_terminal
+from src.agents import greedy_move, minimax, alpha_beta
 
 
-def run_match(
-    team_a_probs: Dict[str, float],
-    agent_a: str,
-    agent_b: str,
-    write_verbose: bool = False,
-) -> Tuple[float, Tuple[str, str, str]]:
-    """Simulate a full 6-turn veto between two agents."""
-    state = VetoState()
+def run_match(team_a_probs, agent_a, agent_b, match_format="BO3", write_verbose=False):
+    state = VetoState(match_format=match_format)
 
     while not state.is_terminal:
         active = agent_a if state.current_player == "A" else agent_b
@@ -19,6 +13,8 @@ def run_match(
             move = greedy_move(state, team_a_probs)
         elif active == "minimax":
             _, move, _ = minimax(state, team_a_probs)
+        elif active == "alpha_beta":
+            _, move, _ = alpha_beta(state, team_a_probs)
         else:
             raise ValueError(f"Unknown agent: {active}")
 
@@ -27,20 +23,37 @@ def run_match(
         state = state.apply_action(move)
 
     final_maps = state.get_final_maps()
-    win_prob = bo3_win_probability(final_maps, team_a_probs)
+    win_prob = evaluate_terminal(state, team_a_probs)
     return win_prob, final_maps
 
 
+def benchmark_pruning(team_a_probs, match_format="BO3"):
+    state = VetoState(match_format=match_format)
+
+    t0 = time.perf_counter()
+    mm_score, mm_move, mm_nodes = minimax(state, team_a_probs)
+    mm_ms = (time.perf_counter() - t0) * 1000
+
+    t0 = time.perf_counter()
+    ab_score, ab_move, ab_nodes = alpha_beta(state, team_a_probs)
+    ab_ms = (time.perf_counter() - t0) * 1000
+
+    assert abs(mm_score - ab_score) < 1e-9, "Alpha-Beta score mismatch!"
+
+    print(f"--- Pruning Benchmark ({match_format}) ---")
+    print(f"Minimax:    move={mm_move}, score={mm_score:.4f}, nodes={mm_nodes}, time={mm_ms:.1f}ms")
+    print(f"Alpha-Beta: move={ab_move}, score={ab_score:.4f}, nodes={ab_nodes}, time={ab_ms:.1f}ms")
+    print(f"Speedup:    {mm_nodes / ab_nodes:.2f}x fewer nodes\n")
+
+
 if __name__ == "__main__":
-    # TEST 1: All 50/50 maps -> Minimax must return 0.500
     even_probs = {
         "Ancient": 0.5, "Anubis": 0.5, "Cache": 0.5,
         "Dust2": 0.5, "Inferno": 0.5, "Mirage": 0.5, "Nuke": 0.5,
     }
     score, move, nodes = minimax(VetoState(), even_probs)
-    print(f"[Test 1 - Sanity Check] Score: {score:.3f} (Expected: 0.500) | Nodes Visited: {nodes}\n")
+    print(f"50/50 check: score={score:.3f} (expected 0.500), nodes={nodes}\n")
 
-    # TEST 2: Realistic Uneven Matchup (Greedy vs Minimax)
     matchup_probs = {
         "Ancient": 0.65,
         "Anubis": 0.55,
@@ -51,15 +64,21 @@ if __name__ == "__main__":
         "Nuke": 0.25,
     }
 
-    print("[Test 2A - Greedy A vs Greedy B]")
+    print("BO3: Greedy vs Greedy")
     p_gg, maps_gg = run_match(matchup_probs, "greedy", "greedy", write_verbose=True)
-    print(f"  -> Final Maps: {maps_gg} | Team A Win Prob: {p_gg:.4f}\n")
+    print(f"Final Maps: {maps_gg} | Win Prob: {p_gg:.4f}\n")
 
-    print("[Test 2B - Minimax A vs Greedy B]")
+    print("BO3: Minimax vs Greedy")
     p_mg, maps_mg = run_match(matchup_probs, "minimax", "greedy", write_verbose=True)
-    print(f"  -> Final Maps: {maps_mg} | Team A Win Prob: {p_mg:.4f}\n")
+    print(f"Final Maps: {maps_mg} | Win Prob: {p_mg:.4f}\n")
 
-    # TEST 3: Minimax vs Minimax (Optimal Play by Both Sides)
-    print("[Test 3 - Minimax A vs Minimax B]")
+    print("BO3: Minimax vs Minimax")
     p_mm, maps_mm = run_match(matchup_probs, "minimax", "minimax", write_verbose=True)
-    print(f"  -> Final Maps: {maps_mm} | Team A Win Prob: {p_mm:.4f}")
+    print(f"Final Maps: {maps_mm} | Win Prob: {p_mm:.4f}\n")
+
+    benchmark_pruning(matchup_probs, match_format="BO3")
+    benchmark_pruning(matchup_probs, match_format="BO1")
+
+    print("BO1: Alpha-Beta vs Greedy")
+    p_bo1, maps_bo1 = run_match(matchup_probs, "alpha_beta", "greedy", match_format="BO1", write_verbose=True)
+    print(f"Final Map: {maps_bo1[0]} | Win Prob: {p_bo1:.4f}")
