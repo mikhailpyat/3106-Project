@@ -1,6 +1,7 @@
 import time
 from src.game import VetoState, evaluate_terminal
 from src.agents import greedy_move, minimax, alpha_beta
+from src.prob import load_team_data, get_matchup_probs
 
 
 def run_match(team_a_probs, agent_a, agent_b, match_format="BO3", write_verbose=False):
@@ -45,7 +46,20 @@ def benchmark_pruning(team_a_probs, match_format="BO3"):
     print(f"Alpha-Beta: move={ab_move}, score={ab_score:.4f}, nodes={ab_nodes}, time={ab_ms:.1f}ms")
     print(f"Speedup:    {mm_nodes / ab_nodes:.2f}x fewer nodes\n")
 
+# Runs a full Alpha-Beta vs Alpha-Beta veto simulation for a real matchup
+def simulate_fixture(teams_data, team_a, team_b, match_format="BO3", use_smoothing=True):
+    probs = get_matchup_probs(teams_data[team_a], teams_data[team_b], use_smoothing=use_smoothing)
+    label = "Tier-Weighted" if use_smoothing else "Raw"
+    print(f"\n=== {match_format} ({label}): {team_a} (A) vs {team_b} (B) ===")
 
+    win_prob, final_maps = run_match(
+        probs, "alpha_beta", "alpha_beta", match_format=match_format, write_verbose=True
+    )
+
+    if match_format == "BO1":
+        print(f"Final Map: {final_maps} | {team_a} Win Prob: {win_prob:.4f}")
+    else:
+        print(f"Final Maps: {final_maps} | {team_a} Win Prob: {win_prob:.4f}")
 if __name__ == "__main__":
     even_probs = {
         "Ancient": 0.5, "Anubis": 0.5, "Cache": 0.5,
@@ -80,5 +94,15 @@ if __name__ == "__main__":
     benchmark_pruning(matchup_probs, match_format="BO1")
 
     print("BO1: Alpha-Beta vs Greedy")
+   
     p_bo1, maps_bo1 = run_match(matchup_probs, "alpha_beta", "greedy", match_format="BO1", write_verbose=True)
     print(f"Final Map: {maps_bo1[0]} | Win Prob: {p_bo1:.4f}")
+    teams = load_team_data()
+    fixtures = [
+        ("G2", "1win", "BO3"),
+        ("100 Thieves", "Nemiga", "BO1"),
+        ("The MongolZ", "FlyQuest", "BO1"),
+    ]
+
+    for team_a, team_b, fmt in fixtures:
+        simulate_fixture(teams, team_a, team_b, match_format=fmt, use_smoothing=True)

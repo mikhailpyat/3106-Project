@@ -1,0 +1,28 @@
+#These are simulations ran before day 2 of the major on real matchups:
+
+=== BO3 (Tier-Weighted): G2 (A) vs 1win (B) ===
+  Turn 0: Team A (alpha_beta) BANs Cache
+  Turn 1: Team B (alpha_beta) BANs Ancient
+  Turn 2: Team A (alpha_beta) PICKs Nuke
+  Turn 3: Team B (alpha_beta) PICKs Dust2
+  Turn 4: Team A (alpha_beta) BANs Mirage
+  Turn 5: Team B (alpha_beta) BANs Inferno
+Final Maps: ('Nuke', 'Dust2', 'Anubis') | G2 Win Prob: 0.4012
+
+=== BO1 (Tier-Weighted): 100 Thieves (A) vs Nemiga (B) ===
+  Turn 0: Team A (alpha_beta) BANs Ancient
+  Turn 1: Team A (alpha_beta) BANs Mirage
+  Turn 2: Team B (alpha_beta) BANs Anubis
+  Turn 3: Team B (alpha_beta) BANs Dust2
+  Turn 4: Team B (alpha_beta) BANs Inferno
+  Turn 5: Team A (alpha_beta) BANs Nuke
+Final Map: ('Cache',) | 100 Thieves Win Prob: 0.4883
+
+=== BO1 (Tier-Weighted): The MongolZ (A) vs FlyQuest (B) ===
+  Turn 0: Team A (alpha_beta) BANs Anubis
+  Turn 1: Team A (alpha_beta) BANs Inferno
+  Turn 2: Team B (alpha_beta) BANs Ancient
+  Turn 3: Team B (alpha_beta) BANs Cache
+  Turn 4: Team B (alpha_beta) BANs Mirage
+  Turn 5: Team A (alpha_beta) BANs Nuke
+Final Map: ('Dust2',) | The MongolZ Win Prob: 0.4515
