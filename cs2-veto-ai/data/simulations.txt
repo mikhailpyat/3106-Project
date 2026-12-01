@@ -1,5 +1,5 @@
-#These are simulations ran before day 2 of the major on real matchups:
-
+#permaban_prior = 0.25
+-------------------------------------------------------------------------------------
 === BO3 (Tier-Weighted): G2 (A) vs 1win (B) ===
   Turn 0: Team A (alpha_beta) BANs Cache
   Turn 1: Team B (alpha_beta) BANs Ancient
@@ -18,6 +18,24 @@ Final Maps: ('Nuke', 'Dust2', 'Anubis') | G2 Win Prob: 0.4012
   Turn 5: Team A (alpha_beta) BANs Nuke
 Final Map: ('Cache',) | 100 Thieves Win Prob: 0.4883
 
+=== BO1 (Tier-Weighted): Ninjas in Pyjamas (A) vs mibr (B) ===
+  Turn 0: Team A (alpha_beta) BANs Anubis
+  Turn 1: Team A (alpha_beta) BANs Cache
+  Turn 2: Team B (alpha_beta) BANs Dust2
+  Turn 3: Team B (alpha_beta) BANs Mirage
+  Turn 4: Team B (alpha_beta) BANs Nuke
+  Turn 5: Team A (alpha_beta) BANs Inferno
+Final Map: ('Ancient',) | Ninjas in Pyjamas Win Prob: 0.4807
+
+=== BO1 (Tier-Weighted): Na'Vi (A) vs Team Liquid (B) ===
+  Turn 0: Team A (alpha_beta) BANs Dust2
+  Turn 1: Team A (alpha_beta) BANs Inferno
+  Turn 2: Team B (alpha_beta) BANs Ancient
+  Turn 3: Team B (alpha_beta) BANs Anubis
+  Turn 4: Team B (alpha_beta) BANs Cache
+  Turn 5: Team A (alpha_beta) BANs Mirage
+Final Map: ('Nuke',) | Na'Vi Win Prob: 0.5516
+
 === BO1 (Tier-Weighted): The MongolZ (A) vs FlyQuest (B) ===
   Turn 0: Team A (alpha_beta) BANs Anubis
   Turn 1: Team A (alpha_beta) BANs Inferno
@@ -26,3 +44,169 @@ Final Map: ('Cache',) | 100 Thieves Win Prob: 0.4883
   Turn 4: Team B (alpha_beta) BANs Mirage
   Turn 5: Team A (alpha_beta) BANs Nuke
 Final Map: ('Dust2',) | The MongolZ Win Prob: 0.4515
+
+=== BO3 (Tier-Weighted): Eternal Fire (A) vs Lynn Vision (B) ===
+  Turn 0: Team A (alpha_beta) BANs Nuke
+  Turn 1: Team B (alpha_beta) BANs Ancient
+  Turn 2: Team A (alpha_beta) PICKs Mirage
+  Turn 3: Team B (alpha_beta) PICKs Dust2
+  Turn 4: Team A (alpha_beta) BANs Anubis
+  Turn 5: Team B (alpha_beta) BANs Inferno
+Final Maps: ('Mirage', 'Dust2', 'Cache') | Eternal Fire Win Prob: 0.5698
+
+=== BO3 (Tier-Weighted): Imperial (A) vs PariVision (B) ===
+  Turn 0: Team A (alpha_beta) BANs Ancient
+  Turn 1: Team B (alpha_beta) BANs Nuke
+  Turn 2: Team A (alpha_beta) PICKs Dust2
+  Turn 3: Team B (alpha_beta) PICKs Cache
+  Turn 4: Team A (alpha_beta) BANs Anubis
+  Turn 5: Team B (alpha_beta) BANs Mirage
+Final Maps: ('Dust2', 'Cache', 'Inferno') | Imperial Win Prob: 0.6440
+
+#permaban_prior = 0.10:
+-------------------------------------------------------------------------------------
+=== BO3 (Tier-Weighted): 1win (A) vs G2 (B) ===
+  Turn 0: Team A (alpha_beta) BANs Nuke
+  Turn 1: Team B (alpha_beta) BANs Cache
+  Turn 2: Team A (alpha_beta) PICKs Dust2
+  Turn 3: Team B (alpha_beta) PICKs Ancient
+  Turn 4: Team A (alpha_beta) BANs Inferno
+  Turn 5: Team B (alpha_beta) BANs Mirage
+Final Maps: ('Dust2', 'Ancient', 'Anubis') | 1win Win Prob: 0.5812
+
+=== BO3 (Tier-Weighted): Astralis (A) vs FUT (B) ===
+  Turn 0: Team A (alpha_beta) BANs Anubis
+  Turn 1: Team B (alpha_beta) BANs Inferno
+  Turn 2: Team A (alpha_beta) PICKs Ancient
+  Turn 3: Team B (alpha_beta) PICKs Nuke
+  Turn 4: Team A (alpha_beta) BANs Cache
+  Turn 5: Team B (alpha_beta) BANs Dust2
+Final Maps: ('Ancient', 'Nuke', 'Mirage') | Astralis Win Prob: 0.5676
+
+=== BO1 (Tier-Weighted): 100 Thieves (A) vs Nemiga (B) ===
+  Turn 0: Team A (alpha_beta) BANs Ancient
+  Turn 1: Team A (alpha_beta) BANs Mirage
+  Turn 2: Team B (alpha_beta) BANs Anubis
+  Turn 3: Team B (alpha_beta) BANs Dust2
+  Turn 4: Team B (alpha_beta) BANs Inferno
+  Turn 5: Team A (alpha_beta) BANs Nuke
+Final Map: ('Cache',) | 100 Thieves Win Prob: 0.4883
+
+=== BO1 (Tier-Weighted): mibr (A) vs Ninjas in Pyjamas (B) ===
+  Turn 0: Team A (alpha_beta) BANs Dust2
+  Turn 1: Team A (alpha_beta) BANs Mirage
+  Turn 2: Team B (alpha_beta) BANs Anubis
+  Turn 3: Team B (alpha_beta) BANs Cache
+  Turn 4: Team B (alpha_beta) BANs Inferno
+  Turn 5: Team A (alpha_beta) BANs Nuke
+Final Map: ('Ancient',) | mibr Win Prob: 0.5193
+
+=== BO1 (Tier-Weighted): Team Liquid (A) vs Na'Vi (B) ===
+  Turn 0: Team A (alpha_beta) BANs Ancient
+  Turn 1: Team A (alpha_beta) BANs Anubis
+  Turn 2: Team B (alpha_beta) BANs Dust2
+  Turn 3: Team B (alpha_beta) BANs Inferno
+  Turn 4: Team B (alpha_beta) BANs Mirage
+  Turn 5: Team A (alpha_beta) BANs Cache
+Final Map: ('Nuke',) | Team Liquid Win Prob: 0.4484
+
+=== BO1 (Tier-Weighted): FlyQuest (A) vs The MongolZ (B) ===
+  Turn 0: Team A (alpha_beta) BANs Ancient
+  Turn 1: Team A (alpha_beta) BANs Cache
+  Turn 2: Team B (alpha_beta) BANs Anubis
+  Turn 3: Team B (alpha_beta) BANs Inferno
+  Turn 4: Team B (alpha_beta) BANs Nuke
+  Turn 5: Team A (alpha_beta) BANs Mirage
+Final Map: ('Dust2',) | FlyQuest Win Prob: 0.5485
+
+=== BO3 (Tier-Weighted): Eternal Fire (A) vs Lynn Vision (B) ===
+  Turn 0: Team A (alpha_beta) BANs Nuke
+  Turn 1: Team B (alpha_beta) BANs Mirage
+  Turn 2: Team A (alpha_beta) PICKs Ancient
+  Turn 3: Team B (alpha_beta) PICKs Dust2
+  Turn 4: Team A (alpha_beta) BANs Anubis
+  Turn 5: Team B (alpha_beta) BANs Inferno
+Final Maps: ('Ancient', 'Dust2', 'Cache') | Eternal Fire Win Prob: 0.6371
+
+=== BO3 (Tier-Weighted): PariVision (A) vs Imperial (B) ===
+  Turn 0: Team A (alpha_beta) BANs Nuke
+  Turn 1: Team B (alpha_beta) BANs Ancient
+  Turn 2: Team A (alpha_beta) PICKs Cache
+  Turn 3: Team B (alpha_beta) PICKs Dust2
+  Turn 4: Team A (alpha_beta) BANs Mirage
+  Turn 5: Team B (alpha_beta) BANs Anubis
+Final Maps: ('Cache', 'Dust2', 'Inferno') | PariVision Win Prob: 0.3560
+
+#Actual results:
+-------------------------------------------------------------------------------------
+=== BO3 (Actual): 1win (A) vs G2 (B) ===
+  Turn 0: Team A (actual) BANs Nuke
+  Turn 1: Team B (actual) BANs Cache
+  Turn 2: Team A (actual) PICKs Dust2
+  Turn 3: Team B (actual) PICKs Inferno
+  Turn 4: Team B (actual) BANs Anubis
+  Turn 5: Team A (actual) BANs Ancient
+Final Maps: ('Dust2', 'Inferno', 'Mirage') | Result: G2 wins 2-0 (Dust2 13-6, Inferno 13-9)
+
+=== BO3 (Actual): Astralis (A) vs FUT (B) ===
+  Turn 0: Team A (actual) BANs Anubis
+  Turn 1: Team B (actual) BANs Inferno
+  Turn 2: Team A (actual) PICKs Dust2
+  Turn 3: Team B (actual) PICKs Mirage
+  Turn 4: Team B (actual) BANs Cache
+  Turn 5: Team A (actual) BANs Nuke
+Final Maps: ('Dust2', 'Mirage', 'Ancient') | Result: FUT wins 2-0 (Dust2 13-11, Mirage 13-9)
+
+=== BO1 (Actual): 100 Thieves (A) vs Nemiga (B) ===
+  Turn 0: Team B (actual) BANs Inferno
+  Turn 1: Team A (actual) BANs Dust2
+  Turn 2: Team B (actual) BANs Ancient
+  Turn 3: Team B (actual) BANs Cache
+  Turn 4: Team B (actual) BANs Anubis
+  Turn 5: Team A (actual) BANs Mirage
+Final Map: ('Nuke',) | Result: Nemiga wins 1-0 (Nuke 13-11)
+
+=== BO1 (Actual): mibr (A) vs Ninjas in Pyjamas (B) ===
+  Turn 0: Team A (actual) BANs Dust2
+  Turn 1: Team A (actual) BANs Ancient
+  Turn 2: Team B (actual) BANs Anubis
+  Turn 3: Team B (actual) BANs Inferno
+  Turn 4: Team B (actual) BANs Cache
+  Turn 5: Team A (actual) BANs Mirage
+Final Map: ('Nuke',) | Result: Ninjas in Pyjamas wins 1-0 (Nuke 13-10)
+
+=== BO1 (Actual): Team Liquid (A) vs Na'Vi (B) ===
+  Turn 0: Team A (actual) BANs Ancient
+  Turn 1: Team A (actual) BANs Cache
+  Turn 2: Team B (actual) BANs Nuke
+  Turn 3: Team B (actual) BANs Anubis
+  Turn 4: Team B (actual) BANs Inferno
+  Turn 5: Team A (actual) BANs Dust2
+Final Map: ('Mirage',) | Result: Na'Vi wins 1-0 (Mirage 13-2)
+
+=== BO1 (Actual): FlyQuest (A) vs The MongolZ (B) ===
+  Turn 0: Team A (actual) BANs Ancient
+  Turn 1: Team A (actual) BANs Mirage
+  Turn 2: Team B (actual) BANs Anubis
+  Turn 3: Team B (actual) BANs Cache
+  Turn 4: Team B (actual) BANs Dust2
+  Turn 5: Team A (actual) BANs Nuke
+Final Map: ('Inferno',) | Result: The MongolZ wins 1-0 (Inferno 13-8)
+
+=== BO3 (Actual): Eternal Fire (A) vs Lynn Vision (B) ===
+  Turn 0: Team A (actual) BANs Nuke
+  Turn 1: Team B (actual) BANs Mirage
+  Turn 2: Team A (actual) PICKs Ancient
+  Turn 3: Team B (actual) PICKs Dust2
+  Turn 4: Team B (actual) BANs Anubis
+  Turn 5: Team A (actual) BANs Inferno
+Final Maps: ('Ancient', 'Dust2', 'Cache') | Result: Eternal Fire wins 2-0 (Ancient 13-3, Dust2 13-2)
+
+=== BO3 (Actual): PariVision (A) vs Imperial (B) ===
+  Turn 0: Team A (actual) BANs Nuke
+  Turn 1: Team B (actual) BANs Ancient
+  Turn 2: Team A (actual) PICKs Dust2
+  Turn 3: Team B (actual) PICKs Cache
+  Turn 4: Team B (actual) BANs Anubis
+  Turn 5: Team A (actual) BANs Mirage
+Final Maps: ('Dust2', 'Cache', 'Inferno') | Result: PariVision wins 2-1 (Dust2 7-13, Cache 13-7, Inferno 13-11)

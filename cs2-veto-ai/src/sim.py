@@ -1,10 +1,12 @@
 import time
+import random
 from src.game import VetoState, evaluate_terminal
 from src.agents import greedy_move, minimax, alpha_beta
 from src.prob import load_team_data, get_matchup_probs
+from src.agents import softmax_move, expectimax
 
 
-def run_match(team_a_probs, agent_a, agent_b, match_format="BO3", write_verbose=False):
+def run_match(team_a_probs, agent_a, agent_b, match_format="BO3", write_verbose=False, temperature=0.10):
     state = VetoState(match_format=match_format)
 
     while not state.is_terminal:
@@ -16,6 +18,12 @@ def run_match(team_a_probs, agent_a, agent_b, match_format="BO3", write_verbose=
             _, move, _ = minimax(state, team_a_probs)
         elif active == "alpha_beta":
             _, move, _ = alpha_beta(state, team_a_probs)
+        elif active == "expectimax":
+            _, move, _ = expectimax(
+                state, team_a_probs, agent_player=state.current_player, temperature=temperature
+            )
+        elif active == "softmax":
+            move = softmax_move(state, team_a_probs, temperature=temperature)
         else:
             raise ValueError(f"Unknown agent: {active}")
 
@@ -60,6 +68,20 @@ def simulate_fixture(teams_data, team_a, team_b, match_format="BO3", use_smoothi
         print(f"Final Map: {final_maps} | {team_a} Win Prob: {win_prob:.4f}")
     else:
         print(f"Final Maps: {final_maps} | {team_a} Win Prob: {win_prob:.4f}")
+
+def compare_expectimax(team_a_probs, team_a_name, team_b_name, match_format="BO3", trials=200):
+    print(f"\n=== Expectimax vs Alpha-Beta ({match_format}): {team_a_name} vs {team_b_name} ===")
+    for tau in [0.02, 0.10, 0.50]:
+        ab_total = sum(
+            run_match(team_a_probs, "alpha_beta", "softmax", match_format, temperature=tau)[0]
+            for _ in range(trials)
+        ) / trials
+        ex_total = sum(
+            run_match(team_a_probs, "expectimax", "softmax", match_format, temperature=tau)[0]
+            for _ in range(trials)
+        ) / trials
+        print(f"  tau={tau:<4} | Alpha-Beta avg: {ab_total:.4f} | Expectimax avg: {ex_total:.4f} | Diff: {ex_total - ab_total:+.4f}")
+
 if __name__ == "__main__":
     even_probs = {
         "Ancient": 0.5, "Anubis": 0.5, "Cache": 0.5,
@@ -99,10 +121,34 @@ if __name__ == "__main__":
     print(f"Final Map: {maps_bo1[0]} | Win Prob: {p_bo1:.4f}")
     teams = load_team_data()
     fixtures = [
-        ("G2", "1win", "BO3"),
+        ("1win", "G2", "BO3"),
+        ("Astralis", "FUT", "BO3"),
         ("100 Thieves", "Nemiga", "BO1"),
-        ("The MongolZ", "FlyQuest", "BO1"),
+        ("mibr", "Ninjas in Pyjamas", "BO1"),
+        ("Team Liquid", "Na'Vi", "BO1"),
+        ("FlyQuest", "The MongolZ", "BO1"),
+        ("Eternal Fire", "Lynn Vision", "BO3"),
+        ("PariVision", "Imperial", "BO3"),
     ]
 
     for team_a, team_b, fmt in fixtures:
         simulate_fixture(teams, team_a, team_b, match_format=fmt, use_smoothing=True)
+
+# --- Commit 5: Expectimax vs. Alpha-Beta ---
+    random.seed(42)
+
+    print("\nBO3: Expectimax vs Softmax (tau=0.10)")
+    p_ex, maps_ex = run_match(
+        matchup_probs, "expectimax", "softmax", match_format="BO3", write_verbose=True, temperature=0.10
+    )
+    print(f"Final Maps: {maps_ex} | Win Prob: {p_ex:.4f}")
+
+    compare_expectimax(matchup_probs, "Team A", "Team B", match_format="BO3", trials=200)
+    compare_expectimax(matchup_probs, "Team A", "Team B", match_format="BO1", trials=200)
+
+    # Real Major matchup sensitivity tests
+    ef_lv_probs = get_matchup_probs(teams["Eternal Fire"], teams["Lynn Vision"], use_smoothing=True)
+    compare_expectimax(ef_lv_probs, "Eternal Fire", "Lynn Vision", match_format="BO3", trials=200)
+
+    tl_navi_probs = get_matchup_probs(teams["Team Liquid"], teams["Na'Vi"], use_smoothing=True)
+    compare_expectimax(tl_navi_probs, "Team Liquid", "Na'Vi", match_format="BO1", trials=200)

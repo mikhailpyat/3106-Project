@@ -23,7 +23,7 @@ def raw_win_rate(overall):
 #    T2/online games are discounted (w2=0.15).
 # 3. Small sample sizes: Adds virtual 50/50 games (prior_strength=4.0 -> 2W/2L)
 #    so a 2-0 record doesn't look like an unbeatable 100% win rate.
-def tier_weighted_win_rate(overall, t1, w1=1.0, w2=0.15, prior_strength=4.0, permaban_prior=0.25):
+def tier_weighted_win_rate(overall, t1, w1=1.0, w2=0.15, prior_strength=4.0, permaban_prior=0.10):
     ov_w, ov_l = overall
     if ov_w + ov_l == 0:
         return permaban_prior
