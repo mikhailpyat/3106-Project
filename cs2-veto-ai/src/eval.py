@@ -130,6 +130,8 @@ STAGE2_RESULTS = [
 
 def evaluate_agent(teams_data, results, agent_name, temperature=0.10):
     bo3_ban_hits = bo3_ban_total = 0
+    bo3_pick_exact = bo3_pick_set = bo3_pick_total = 0
+    bo3_decider_hits = 0
     bo3_map_hits = bo3_map_total = 0
     bo3_exact = bo3_count = 0
     bo1_hits = bo1_count = 0
@@ -152,6 +154,14 @@ def evaluate_agent(teams_data, results, agent_name, temperature=0.10):
             bo3_ban_hits += sum(p == a for p, a in zip(pred_bans, m["opening_bans"]))
             bo3_ban_total += 2
 
+            # Split Picks (Turns 2-3) vs. Decider (Map 3)
+            bo3_pick_exact += sum(p == a for p, a in zip(pred_maps[:2], m["actual_maps"][:2]))
+            bo3_pick_set += len(set(pred_maps[:2]) & set(m["actual_maps"][:2]))
+            bo3_pick_total += 2
+
+            if pred_maps[2] == m["actual_maps"][2]:
+                bo3_decider_hits += 1
+
             overlap = len(set(pred_maps) & set(m["actual_maps"]))
             bo3_map_hits += overlap
             bo3_map_total += 3
@@ -165,6 +175,8 @@ def evaluate_agent(teams_data, results, agent_name, temperature=0.10):
     print(f"\n=== Evaluation Summary: {agent_name} ===")
     if bo3_count:
         print(f"  BO3 Opening Bans: {bo3_ban_hits}/{bo3_ban_total} ({bo3_ban_hits/bo3_ban_total:.1%})")
+        print(f"  BO3 Picked Maps:  {bo3_pick_exact}/{bo3_pick_total} exact ({bo3_pick_exact/bo3_pick_total:.1%}) | {bo3_pick_set}/{bo3_pick_total} either slot ({bo3_pick_set/bo3_pick_total:.1%})")
+        print(f"  BO3 Decider Map:  {bo3_decider_hits}/{bo3_count} ({bo3_decider_hits/bo3_count:.1%})")
         print(f"  BO3 Map Overlap:  {bo3_map_hits}/{bo3_map_total} ({bo3_map_hits/bo3_map_total:.1%}) | Exact 3/3: {bo3_exact}/{bo3_count}")
     if bo1_count:
         print(f"  BO1 Exact Map:    {bo1_hits}/{bo1_count} ({bo1_hits/bo1_count:.1%})")
